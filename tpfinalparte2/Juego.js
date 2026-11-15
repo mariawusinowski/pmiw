@@ -23,7 +23,7 @@ class Juego {
     
     if(this.estado == "instrucciones"){
        image(fondoMarino, 0, 0, width, height);
-       image(instrucciones, 400, 200, 100, 150);
+       image(instrucciones, 0, 0, width, height);
       
        if(millis() - this.tiempo >= 5000){
           this.estado = "jugando";
@@ -37,10 +37,10 @@ class Juego {
        fill(255);
        
        if(this.estado === "ganaste"){
-         image(win, 0, 0, width, height);
+         image(gana, 0, 0, width, height);
        }
        if(this.estado === "perdiste"){
-         image(lose, 0, 0, width, height);
+         image(pierde, 0, 0, width, height);
        }
        return; // Impide continuar
     }
@@ -176,8 +176,10 @@ class Juego {
   
   crearObstaculos(){
     this.obstaculos = [];
-    for(let i = 0; i < 10; i++){
+    let separacion = 80;
+    for(let i = 0; i < 50; i++){
       let nuevosObstaculos = new Obstaculo();
+      nuevosObstaculos.posX = -100 - (i * separacion);
       this.obstaculos.push(nuevosObstaculos);
     }
   }

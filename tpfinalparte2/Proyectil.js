@@ -2,7 +2,7 @@ class Proyectil {
   constructor(posX,posY){
     this.posX = posX;
     this.posY = posY;
-    this.velocidad = 4;
+    this.velocidad = 6;
   }
   
   dibujar(){
