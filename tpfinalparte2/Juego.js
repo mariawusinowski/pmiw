@@ -9,10 +9,6 @@ class Juego {
     
     this.tiempo = 0;
     this.crearObstaculos();
-    
-    //Variables para el fondo
-    this.fondoX = 0;
-    this.velocidadFondo = 2;
   }
 
   dibujar(){
