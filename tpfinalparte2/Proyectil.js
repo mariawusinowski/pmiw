@@ -3,12 +3,12 @@ class Proyectil {
     this.posX = posX;
     this.posY = posY;
     this.velocidad = 4;
-    this.colorProyectil = color(220,50,180);
   }
   
   dibujar(){
-   fill(this.colorProyectil);
-   ellipse(this.posX,this.posY,30,30);
+   imageMode(CENTER);
+   
+   image(proyectil,this.posX,this.posY,60,60);
   }
   
   mover(){

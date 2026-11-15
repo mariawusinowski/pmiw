@@ -1,13 +1,11 @@
 class Enemigo {
  constructor(){
-   this.posX = 750;
+   this.posX = 720;
    this.posiblesPosicionesY = [120,190,270];
    this.posY = this.posiblesPosicionesY[1];
    
    this.contadorDisparos = 0;
    this.disparosParaCambiar = 4;
-
-   this.Color = color(180,30,180);
    }
  
  cambiarPosicion(){
@@ -16,7 +14,15 @@ class Enemigo {
  }
  
  dibujar(){
-  fill(this.Color);
-  ellipse(this.posX, this.posY, 80, 100);
+  imageMode(CENTER);
+  
+  // El pulpo tiene diferentes imagenes según su posición
+  if(this.posY === 120){
+      image(enemigo1, this.posX, this.posY, 140, 170);
+    } else if(this.posY === 190){
+      image(enemigo2, this.posX, this.posY, 140, 170);
+    } else if(this.posY === 270){
+      image(enemigo3, this.posX, this.posY, 140, 170);
+    }
  }
 }

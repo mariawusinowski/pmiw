@@ -4,9 +4,10 @@ class Juego {
     this.crearPersonaje();
     this.proyectiles = []; // Los mini pulpitos van acá
     this.obstaculos = [];
-    this.estado = "jugando";
+    this.estado = "menu";
     this.submarino = null;
     
+    this.tiempo = 0;
     this.crearObstaculos();
     
     //Variables para el fondo
@@ -16,122 +17,136 @@ class Juego {
 
   dibujar(){
     imageMode(CORNER);
-    image(fondoMarino, 0, 0, width, height);
+    
+    if(this.estado == "menu") 
+     image(menu, 0, 0, width, height);
+    
+    if(this.estado == "instrucciones"){
+       image(fondoMarino, 0, 0, width, height);
+       image(instrucciones, 400, 200, 100, 150);
+      
+       if(millis() - this.tiempo >= 5000){
+          this.estado = "jugando";
+       }
+       return;
+    }
    
     if(this.estado !== "jugando"){
-      textAlign(CENTER, CENTER);
-      textSize(40);
-      fill(255);
-      
-      if(this.estado === "ganaste"){
-        text("Ganaste :D\nPresiona R para reiniciar", width / 2, height / 2);
-      }
-      if(this.estado === "perdiste"){
-        text("Perdiste :(\nPresiona R para reiniciar", width / 2, height / 2);
-      }
-      return; // Impide continuar
+       textAlign(CENTER, CENTER);
+       textSize(40);
+       fill(255);
+       
+       if(this.estado === "ganaste"){
+         image(win, 0, 0, width, height);
+       }
+       if(this.estado === "perdiste"){
+         image(lose, 0, 0, width, height);
+       }
+       return; // Impide continuar
     }
 
-    this.personaje.mover();
-    this.personaje.dibujar();
-    this.dibujarVidaPersonaje();
+    // Lógica del juego
+    image(fondoMarino, 0, 0, width, height);
 
-    this.enemigo.dibujar();
+     this.personaje.mover();
+     this.personaje.dibujar();
+     this.dibujarVidaPersonaje();
+
+     this.enemigo.dibujar();
 
     // Cada cierto tiempo el enemigo genera un mini pulpito
-    if(frameCount % 90 === 0){
-      this.crearProyectil();
-    }
+     if(frameCount % 90 === 0){
+     this.crearProyectil();
+   }
 
     // Movimiento, dibujo y colisión de los mini pulpitos contra el buzo
-    for(let i = this.proyectiles.length - 1; i >= 0; i--){
-      this.proyectiles[i].mover();
-      this.proyectiles[i].dibujar();
+     for(let i = this.proyectiles.length - 1; i >= 0; i--){
+     this.proyectiles[i].mover();
+     this.proyectiles[i].dibujar();
 
-      // Calcular distancia entre el pulpito y el buzo
-      let distancia = dist(
-        this.proyectiles[i].posX,
-        this.proyectiles[i].posY,
-        this.personaje.posX + 20,
-        this.personaje.posY + 30
-      );
+     // Calcular distancia entre el pulpito y el buzo
+     let distancia = dist(
+       this.proyectiles[i].posX,
+       this.proyectiles[i].posY,
+       this.personaje.posX + 20,
+       this.personaje.posY + 30
+     );
 
-      // Restar vida si choca al buzo
-      if(distancia < 35){
-        if(this.personaje.vida > 0){
-          this.personaje.vida -= 1;
-          sonidoGolpe.play();
-        }
-        // Eliminar pulpito impactado
-        this.proyectiles.splice(i, 1);
-      } else {
-        // Eliminar los que se van de pantalla por la izquierda
-        if(this.proyectiles[i].fueraDePantalla()){
-          this.proyectiles.splice(i, 1);
-        }
-      }
-    }
+     // Restar vida si choca al buzo
+     if(distancia < 35){
+       if(this.personaje.vida > 0){
+         this.personaje.vida -= 1;
+         sonidoGolpe.play();
+       }
+       // Eliminar pulpito
+       this.proyectiles.splice(i, 1);
+      }else{
+       // Eliminar los que se van de pantalla por la izquierda
+       if(this.proyectiles[i].fueraDePantalla()){
+         this.proyectiles.splice(i, 1);
+       }
+     }
+   }
     
-    // Movimiento y hitbox de los objetos
-    for(let i = this.obstaculos.length - 1; i >= 0; i--){
-      this.obstaculos[i].mover();
-      this.obstaculos[i].dibujar();
+   // Movimiento y hitbox de los objetos
+   for(let i = this.obstaculos.length - 1; i >= 0; i--){
+     this.obstaculos[i].mover();
+     this.obstaculos[i].dibujar();
 
-      // Calcular distancia entre el obstáculo y el buzo
-      let distanciaObs = dist(
-        this.obstaculos[i].posX + 15,
-        this.obstaculos[i].posY + 15,
-        this.personaje.posX + 20,
-        this.personaje.posY + 30
-      );
+     // Calcular distancia entre el obstáculo y el buzo
+     let distanciaObs = dist(
+       this.obstaculos[i].posX + 15,
+       this.obstaculos[i].posY + 15,
+       this.personaje.posX + 20,
+       this.personaje.posY + 30
+     );
 
-      // Restar vida si choca al buzo
-      if(distanciaObs < 35){
-        if(this.personaje.vida > 0){
-          this.personaje.vida -= 1;
-          sonidoGolpe.play();
-        }
-        this.obstaculos.splice(i, 1);
-      } else {
-        // Eliminar los que se van de pantalla por la derecha
-        if(this.obstaculos[i].fueraDePantalla()){
-          this.obstaculos.splice(i, 1);
-        }
-      }
-    }
+     // Restar vida si choca al buzo
+     if(distanciaObs < 35){
+       if(this.personaje.vida > 0){
+         this.personaje.vida -= 1;
+         sonidoGolpe.play();
+       }
+       this.obstaculos.splice(i, 1);
+     } else {
+       // Eliminar los que se van de pantalla por la derecha
+       if(this.obstaculos[i].fueraDePantalla()){
+         this.obstaculos.splice(i, 1);
+       }
+     }
+   }
     
-    // Submarino y Win event
-    if(this.obstaculos.length === 0 && this.submarino === null){
-      this.submarino = new Submarino(); // Crea el submarino para que el jugador gane
-    }
+   // Submarino y Win event
+   if(this.obstaculos.length === 0 && this.submarino === null){
+     this.submarino = new Submarino();
+   }
     
-    // Solo evaluamos el submarino si ya fue creado (evita el error de null)
-    if(this.submarino !== null){
-      this.submarino.dibujar();
+   // Evaluamos el submarino si ya fue creado
+   if(this.submarino !== null){
+     this.submarino.dibujar();
 
-      let distanciaSub = dist(
-        this.submarino.posX + this.submarino.ancho / 2, 
-        this.submarino.posY + this.submarino.alto / 2, 
-        this.personaje.posX + 20, 
-        this.personaje.posY + 30
-      );
+     let distanciaSub = dist(
+       this.submarino.posX + this.submarino.ancho / 2, 
+       this.submarino.posY + this.submarino.alto / 2, 
+       this.personaje.posX + 20, 
+       this.personaje.posY + 30
+     );
 
-      // Si el buzo toca el submarino, se activa la pantalla de ganador
-      if(distanciaSub < 40){
-        this.estado = "ganaste";
-        gana.play();
-        musicaFondo.stop();
-        
-      }
-    }
-    
-    // Comprobar si el jugador perdió
-    if(this.personaje.vida <= 0){
-      this.estado = "perdiste";
-       pierde.play();
+     // Ganar
+     if(distanciaSub < 40){
+       this.estado = "ganaste";
+       win.play();
        musicaFondo.stop();
-    }
-  }
+     }
+   }
+    
+   // Perder
+   if(this.personaje.vida <= 0){
+     this.estado = "perdiste";
+      lose.play();
+      musicaFondo.stop();
+   }
+ }
 
   crearEnemigo(){
     this.enemigo = new Enemigo();
@@ -193,7 +208,7 @@ class Juego {
     this.crearObstaculos();
 
     // Volver al estado inicial
-    this.estado = "jugando";
+    this.estado = "menu";
     this.submarino = null;
   }
 }

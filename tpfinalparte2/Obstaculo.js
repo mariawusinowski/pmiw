@@ -6,8 +6,8 @@ class Obstaculo {
    this.posX = random(-1500, -100);
    
    this.velocidad = 2.5;
-   this.ancho = 30;
-   this.alto = 30;
+   this.ancho = 50;
+   this.alto = 60;
   }
  
  mover(){
@@ -15,9 +15,15 @@ class Obstaculo {
  }
  
  dibujar(){
-    fill(0, 200, 255);
-    noStroke();
-    rect(this.posX, this.posY, this.ancho, this.alto);
+    imageMode(CENTER);
+    
+   if(this.posY === 45){
+      image(objeto1, this.posX, this.posY, this.ancho, this.alto);
+    } else if(this.posY === 200){
+      image(objeto2, this.posX, this.posY, this.ancho, this.alto);
+    } else if(this.posY === 340){
+      image(objeto3, this.posX, this.posY, this.ancho, this.alto);
+    }
   }
   
  fueraDePantalla(){
