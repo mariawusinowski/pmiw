@@ -1,3 +1,5 @@
+//https://youtu.be/FueQhJHpnEk
+
 let objJuego;
 let fondoMarino, gana, pierde;
 let menu, instrucciones, submarino;
